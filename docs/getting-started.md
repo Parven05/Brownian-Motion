@@ -4,47 +4,59 @@
 
 ## Requirements
 
-- Windows with Visual Studio 2022 and the Desktop development with C++ workload.
-- The MSVC v143 toolset and Windows SDK.
-- An x64 raylib library compatible with MSVC and its headers, including `raylib.h` and `raymath.h`.
+- Windows and Visual Studio 2022 with the **Desktop development with C++** workload, MSVC v143 and a Windows SDK.
+- Git and a network connection.
+- [vcpkg](https://github.com/microsoft/vcpkg) for raylib dependencies.
 
-The supplied Visual Studio project uses C++17 in its x64 configurations. Raylib is an external dependency and must be configured separately.
+The project uses raylib and raymath for rendering and vector operations. C++17 is configured for x64.
 
 ## Build and run
 
-Clone the repository and open the solution.
+### Set up vcpkg
 
-```sh
-git clone https://github.com/Parven05/Brownian-Motion.git
-cd Brownian-Motion
+If vcpkg is already installed and available on PATH, run `vcpkg integrate install` once if needed. Otherwise, in PowerShell, choose a directory outside the project and run:
+
+```powershell
+git clone https://github.com/microsoft/vcpkg.git
+cd vcpkg
+.\bootstrap-vcpkg.bat
+.\vcpkg.exe integrate install
+$env:Path = "$PWD;$env:Path"
 ```
 
-1. Open `Brownian-Motion.sln` in Visual Studio.
-2. Select `Release` and `x64` in the toolbar.
-3. Right-click the project in Solution Explorer and open **Properties**.
-4. Under **C/C++ > General > Additional Include Directories**, retain the existing entries and add the directory containing `raylib.h` and `raymath.h`.
-5. Under **Linker > General > Additional Library Directories**, add the directory containing the raylib `.lib` file.
-6. Under **Linker > Input > Additional Dependencies**, retain the existing entries and add the raylib library and its Windows dependencies. For a static MSVC raylib build, these typically include `raylib.lib`, `opengl32.lib`, `gdi32.lib`, `winmm.lib`, `user32.lib`, and `shell32.lib`. Use the library filename and runtime settings appropriate to your raylib build.
-7. Build with `Ctrl+Shift+B` and run with `Ctrl+F5`.
+The PATH assignment applies to this PowerShell session. Visual Studio's user-wide integration only needs to be enabled once per vcpkg installation.
 
-For a shared raylib build, use its import library and place the matching DLL beside the executable. Repeat the configuration for `Debug | x64` if you want to debug the program.
+### Restore dependencies
 
-Raylib downloads and additional setup information are available from the [raylib repository](https://github.com/raysan5/raylib).
+Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the manifest creation command only once.
 
-## What to expect
+```powershell
+vcpkg new --application
+vcpkg add port raylib
+```
 
-An 800 × 800 window opens with 500 moving circles and an FPS counter in the top-left corner. Four circles are larger and colored. The remaining circles are white. Press `Esc` or close the window to exit.
+### Build in Visual Studio
+
+1. Open [Brownian-Motion.sln](../Brownian-Motion.sln).
+2. Select **Debug | x64** or **Release | x64**.
+3. Open the C++ project's properties. Select **All Configurations** and **x64**, then under **vcpkg** set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
+4. Build with **Ctrl+Shift+B** and run with **F5**.
+
+Visual Studio uses vcpkg to restore, include and link the package and copy required runtime DLLs. See [Microsoft's MSBuild integration guide](https://learn.microsoft.com/en-us/vcpkg/users/buildsystems/msbuild-integration/) for details.
+
+## First run
+
+An 800 × 800 window displays 500 moving circles and an FPS counter. Four circles are larger and colored. Press **Esc** or close the window to exit.
 
 The x64 Release executable is built under `build/x64/Release/Bin/`.
+
 
 ## Troubleshooting
 
 | Problem | Check |
 | --- | --- |
-| `raylib.h` or `raymath.h` cannot be found | Check the raylib include directory. |
-| `LNK1104` when opening a library | Check the library filename and directory. |
-| Unresolved external symbols (`LNK2019`) | Check the raylib library and required Windows libraries in the linker settings. |
-| Machine type conflict (`LNK1112`) | Ensure the raylib library and project both target x64. |
-| A DLL is missing at launch | Copy the matching raylib DLL beside the executable if using a shared build. |
+| Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
+| Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
+| Compiler or API errors | Verify the toolset and installed raylib version. |
 
-Read the [project structure](project-structure.md) to see how the source files work together.
+Continue with the [architecture guide](project-structure.md).

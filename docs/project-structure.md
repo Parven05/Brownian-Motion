@@ -1,4 +1,4 @@
-# Project structure
+# Architecture
 
 [Back to README](../README.md)
 
