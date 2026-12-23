@@ -2,7 +2,7 @@
 
 [Back to README](../README.md)
 
-Brownian motion describes the irregular movement of small particles caused by interactions with surrounding molecules. This project recreates the visual effect by applying random forces to circles in two dimensions.
+Brownian motion is the random movement of tiny particles caused by interactions with surrounding molecules. This project recreates the visual effect by applying random forces to circles in two dimensions.
 
 The movement logic lives in [`Particle::Move()`](../src/particle.cpp).
 

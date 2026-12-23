@@ -37,7 +37,7 @@ $$
 
 For overlapping circles, the solver performs three operations.
 
-1. Rotate both velocity vectors into a coordinate system where the horizontal axis follows the line connecting the particle centers.
+1. Rotate both velocity vectors into a coordinate system in which the horizontal axis aligns with the line connecting the centers of the particles.
 2. Apply a one-dimensional elastic collision equation along that axis, leaving the perpendicular components unchanged.
 3. Rotate the updated velocities back into the original screen coordinate system.
 
@@ -63,13 +63,13 @@ $$
 s = \frac{r_a+r_b-d+1}{2}
 $$
 
-The displacement vector is scaled to length $s$ and applied in opposite directions to the two particles. Each receives an equal positional correction.
+The displacement vector, scaled to length $s$, is applied in opposite directions to the two particles. Each particle receives an equal positional correction.
 
 ## Current implementation details
 
 - The outer collision check in [`Simulate()`](../src/main.cpp) currently compares the second particle with itself. As a result, the solver receives virtually every active pair and performs its own distance check internally.
 - Two particles with identical center positions have a distance of zero, which can cause division by zero during overlap separation.
 - The collision response runs whenever circles overlap, including when they are already moving apart.
-- The pair traversal is quadratic in the number of particles. Increasing the particle count can significantly increase the time spent in collision checks.
+- The pair traversal is quadratic in terms of the number of particles. Increasing the number of particles can significantly increase the time spent on collision checks.
 
 These details are useful when debugging or extending the simulation.

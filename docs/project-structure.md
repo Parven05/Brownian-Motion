@@ -2,7 +2,7 @@
 
 [Back to README](../README.md)
 
-The simulation is divided into three parts. `main.cpp` runs the application, `Particle` stores and updates the state of each circle, and `Solver` handles collisions.
+The simulation is divided into three parts. `main.cpp` runs the application. `Particle` stores and updates the state of each circle. `Solver` handles collisions.
 
 ## Source files
 
@@ -48,14 +48,14 @@ flowchart TD
 
 ## Simulation loop
 
-On every frame, `GetFrameTime()` returns the elapsed time in seconds. `Simulate()` then iterates over the particle array. For each active particle, it performs these operations in order.
+`GetFrameTime()` returns the elapsed time in seconds for each frame. Then, `Simulate()` goes through the particle array. For each active particle, it performs these operations in order.
 
 1. Update the particle's position and velocity using `Move(deltaTime)`.
 2. Draw the circle.
 3. Resolve collisions with the window boundaries.
 4. Visit each subsequent active particle and call the circle collision solver when the outer collision condition passes.
 
-The inner loop starts at `i + 1`, which visits each unordered pair only once per frame. With 500 active particles, this means 124,750 potential pairs each frame. The pair traversal grows quadratically as the particle count increases.
+The inner loop starts at `i + 1`. It visits each unordered pair only once per frame. With 500 active particles, this means 124,750 potential pairs each frame. The pair traversal grows quadratically as the particle count increases.
 
 Movement, rendering, and collision resolution are interleaved in the current implementation. A correction made after a particle is drawn becomes visible on a later draw.
 
