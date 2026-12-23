@@ -1,6 +1,6 @@
 # Brownian Motion
 
-[![AI-DECLARATION: auto](https://img.shields.io/badge/䷼%20AI--DECLARATION-auto-ede9fe?labelColor=ede9fe)](https://ai-declaration.md)
+[![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 A simple 2D particle simulation inspired by Brownian motion, written in C++ using [raylib](https://www.raylib.com/).
