@@ -29,15 +29,8 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | --- | --- |
 | [Getting started](docs/getting-started.md) | Setup, build and simulation controls |
 | [Architecture](docs/project-structure.md) | Components and simulation loop |
-| [Particle motion](docs/particle-motion.md) | Random forces, velocity and position |
-| [Collisions](docs/collisions.md) | Boundary and particle-to-particle collisions |
-
-## Limitations
-
-- **Physical accuracy.** Uniform random forces, equal particle masses and elastic collisions approximate visual Brownian motion. Fluid drag and a physical diffusion coefficient are omitted. See [Particle motion](docs/particle-motion.md).
-- **Collision correctness.** The outer circle test compares a particle with itself, and zero-distance separation can divide by zero. See [Collisions](docs/collisions.md).
-- **Scalability.** With 500 particles, there are 124,750 potential collision pairs each frame. Work grows quadratically.
-- **Stability.** Random forcing depends on frame rate, and motion, drawing and collision resolution are interleaved within a frame.
+| [Particle motion](docs/particle-motion.md) | Random forces, velocity, position and model limitations |
+| [Collisions](docs/collisions.md) | Boundary and particle collisions, including solver limitations |
 
 ## AI declaration
 
