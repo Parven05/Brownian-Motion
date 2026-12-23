@@ -1,6 +1,7 @@
 # Brownian Motion
 
 [![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
+[![Maintenance: inactive](https://img.shields.io/badge/maintenance-inactive-orange)](#project-status)
 
 A 2D particle simulation written in C++17 using raylib. It explores Brownian motion through randomized forces and elastic collisions.
 
@@ -31,6 +32,10 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | [Architecture](docs/project-structure.md) | Components and simulation loop |
 | [Particle motion](docs/particle-motion.md) | Random forces, velocity, position and model limitations |
 | [Collisions](docs/collisions.md) | Boundary and particle collisions, including solver limitations |
+
+## Project status
+
+Active development and maintenance have ended. The source code and documentation remain available for learning and reference. Feel free to fork and improve the project under its license.
 
 ## AI declaration
 
