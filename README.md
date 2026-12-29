@@ -8,4 +8,4 @@ I built this simulation to visualize Brownian motion. Follow the four colored pa
 
 I wrote the original code by hand without AI. [AI use](AI-DECLARATION.md) was limited to documentation.
 
-Archived · [MIT](LICENSE)
+<sub>Archived · [MIT](LICENSE)</sub>
