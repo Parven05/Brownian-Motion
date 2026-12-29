@@ -49,12 +49,3 @@ Visual Studio uses vcpkg to restore, include and link the package and copy requi
 An 800 × 800 window displays 500 moving circles and an FPS counter. Four circles are larger and colored. Press **Esc** or close the window to exit.
 
 The x64 Release executable is built under `build/x64/Release/Bin/`.
-
-
-## Troubleshooting
-
-| Problem | Check |
-| --- | --- |
-| Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
-| Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
-| Compiler or API errors | Verify the toolset and installed raylib version. |
