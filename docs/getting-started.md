@@ -58,5 +58,3 @@ The x64 Release executable is built under `build/x64/Release/Bin/`.
 | Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
 | Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
 | Compiler or API errors | Verify the toolset and installed raylib version. |
-
-Continue with the [architecture guide](project-structure.md).

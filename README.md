@@ -1,6 +1,6 @@
 # Brownian Motion
 
-A C++17 simulation of Brownian motion using raylib. Follow four colored particles as random forces and collisions change their paths.
+I built this simulation to visualize Brownian motion. Follow the four colored particles to see how random forces and collisions change their paths.
 
 ![Brownian Motion simulation](https://github.com/user-attachments/assets/e1ea43fd-0d4c-464c-8200-1a6b86bf6f10)
 
